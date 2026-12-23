@@ -1,0 +1,107 @@
+<!-- <span>welcome <b th:text="${user.user_name}"></b></span> -->
+
+<!--<html>
+	<head></head>
+	<body>
+		<form action="#" th:action="@{/profile}" th:object="${profileform}" method="post">
+			<table>
+				<thead></thead>
+				<tbody>
+					<tr>
+						<td>User Id :</td>
+						<td><span th:text="${session.user.user_id}"></span> </td>
+					</tr>
+					<tr>
+						<td>User Name :</td>
+						<td><span th:text="${session.user.user_name}"></span></td>
+					</tr>
+					<tr>
+						<td>Email Address:</td>
+						<td><span th:text="${session.user.email_address}"></span></td>
+					</tr>
+					<tr>
+						<td>Mobile Number:</td>
+						<td><span th:text="${session.user.mobile_number}"></span></td>
+					</tr>
+					<tr>
+						<td>City:</td>
+						<td><span th:text="${session.user.city}"></span></td>
+					</tr>
+					<tr>
+						<td>Role:</td>
+						<td><span th:text="${session.user.role}"></span></td>
+					</tr>
+				</tbody>
+			</table>
+		</form>
+	</body>
+</html> -->
+
+
+
+<div th:fragment="content">
+
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+
+            <div class="col-md-5">
+                <div class="card mt-5 shadow">
+
+                    <div class="card-header bg-primary text-white text-center">
+                        <h4>User Profile</h4>
+                    </div>
+
+                    <div class="card-body">
+
+                        <table class="table table-borderless">
+                            <tr>
+                                <th>User ID</th>
+                                <td th:text="${session.user.user_id}"></td>
+                            </tr>
+
+                            <tr>
+                                <th>User Name</th>
+                                <td th:text="${session.user.user_name}"></td>
+                            </tr>
+
+                            <tr>
+                                <th>Email Address</th>
+                                <td th:text="${session.user.email_address}"></td>
+                            </tr>
+
+                            <tr>
+                                <th>Mobile Number</th>
+                                <td th:text="${session.user.mobile_number}"></td>
+                            </tr>
+
+                            <tr>
+                                <th>City</th>
+                                <td th:text="${session.user.city}"></td>
+                            </tr>
+
+                            <tr>
+                                <th>Role</th>
+                                <td>
+                                    <span class="badge bg-success"
+                                          th:text="${session.user.role}">
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+
+                    </div>
+
+                    <div class="card-footer text-center">
+                        <a th:href="@{/changepassword}"
+                           class="btn btn-warning btn-sm">
+                            Change Password
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

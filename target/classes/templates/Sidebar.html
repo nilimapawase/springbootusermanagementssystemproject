@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background-color: #ffffff;
+            border-right: 1px solid #dee2e6;
+        }
+        .sidebar a {
+            color: #495057;
+            padding: 10px 15px;
+            display: block;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .sidebar a:hover {
+            background-color: #f1f3f5;
+            border-radius: 4px;
+        }
+		.nav-link-custom {
+		    color: rgba(255, 255, 255, 0.75);
+		    text-decoration: none;
+		    font-weight: 500;
+		    transition: color 0.3s ease;
+		}
+
+		.nav-link-custom:hover {
+		    color: #ffffff;
+		}
+
+    </style>
+</head>
+
+<body>
+
+
+<!-- <nav class="navbar bg-primary border-bottom px-4">
+    <span class="navbar-brand fw-semibold text-white">
+        User Login
+    </span>
+
+	
+	<div class="d-flex align-items-center gap-3">
+	    
+	    <span class="text-white fw-semibold">
+	        Welcome, <b th:text="${session.user.user_name}"></b>
+	    </span>
+
+	    <a href="/logout" class="nav-link-custom">
+	        Logout
+	    </a>
+
+	</div>
+
+</nav> -->
+<div class="d-flex">
+
+    <div class="sidebar p-3">
+		<a th:href="@{/profile}">Profile</a>
+		    <a th:href="@{/changepassword}">Change Password</a>
+    </div>
+
+    <div class="flex-fill p-4">
+    </div>
+</div>
+
+
+<!-- </body>
+</html> -->

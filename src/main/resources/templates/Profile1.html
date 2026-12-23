@@ -1,0 +1,64 @@
+<html>
+	<head>
+		<link href="../css/bootstrap.min.css">
+			    <script src="../js/bootstrap.min.js"></script>
+	</head>
+	<body>
+<div th:replace="Header"></div>
+		<div class="row">
+		<div class="col-md-2">
+			
+		<div th:replace="Sidebar"></div>
+		</div>
+		<div class="col-md-10">
+			<div style="text-align:center; margin-top:40px;">
+
+			    <!-- Highlighted animated text -->
+			    <span
+			        style="
+			            background-color: cyan;
+			            padding: 14px 22px;
+			            font-size: 26px;
+			            font-weight: bold;
+			            color: black;
+			            display: inline-block;
+			            border-radius: 6px;
+			            animation: pop 1.2s ease-in-out infinite alternate;
+			        ">
+			        Hello.... <b th:text="${user.user_name}"></b><br/>
+			        Welcome to your profile :)
+			    </span>
+
+			    <br/><br/>
+
+			    <!-- Bigger image -->
+				<!-- https://www.fleshlight.com/cdn/shop/articles/fck-like-a-pornstar-with-johnny-sins-1446233.png?v=1761236950-->
+			    <img
+			        src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+			        alt="Profile"
+			        style="
+			            width: 300px;
+			            border-radius: 16px;
+			            animation: fadeIn 1.5s ease-in-out;
+			        "
+			    />
+
+			</div>
+
+			<!-- Inline animation (still simple, no external CSS) -->
+			<style>
+			@keyframes pop {
+			    from { transform: scale(1); }
+			    to { transform: scale(1.05); }
+			}
+
+			@keyframes fadeIn {
+			    from { opacity: 0; transform: translateY(15px); }
+			    to { opacity: 1; transform: translateY(0); }
+			}
+			</style>
+		</div>
+		</div>
+		<div th:replace="Footer"></div>
+		</body>
+		</html>
