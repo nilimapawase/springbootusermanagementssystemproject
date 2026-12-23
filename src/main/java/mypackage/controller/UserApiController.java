@@ -46,7 +46,7 @@ public class UserApiController {
 	{
 //		uservice.AddUser(u);
 		
-		session.setAttribute("user", u);
+		session.setAttribute("pendingUser", u);
 		
 		String otp=es.generateOTP(4);
 		session.setAttribute("otp", otp);
@@ -75,7 +75,7 @@ public class UserApiController {
 		
 		if(sessionotp.equals(p.getUser_otp()))
 		{
-			Users ur=(Users)session.getAttribute("user");
+			Users ur=(Users)session.getAttribute("pendingUser");
 			String password=es.generatePassword(8);
 			ur.setPassword(password);
 			uservice.AddUser(ur);
@@ -239,6 +239,11 @@ public class UserApiController {
 //	    return "ChangePassword";
 //	}
 	
+	@GetMapping("/")
+	public String Root() {
+		return "redirect:/home";
+	}
+	
 	@GetMapping("/home")
 	public String Home(Model m) {
 		return "Home";
@@ -305,7 +310,7 @@ public class UserApiController {
 			return "redirect:/login";
 		}
 		
-		UserModel u=uservice.GetUserByUserIdAndPassword(cp.getUser_id(), cp.getOld_password());
+		UserModel u=uservice.GetUserByUserIdAndPassword(((UserModel)session.getAttribute("user")).getUser_id(), cp.getOld_password());
 		if(u==null)
 		{
 			m.addAttribute("errormsg", "Please enter correct old password");
@@ -316,7 +321,7 @@ public class UserApiController {
 		}
 		else
 		{
-			uservice.ChangePassword(cp.getUser_id(), cp.getNew_password());
+			uservice.ChangePassword(u.getUser_id(), cp.getNew_password());
 			m.addAttribute("msg", "Password Changed Successfully");
 		}
 		
