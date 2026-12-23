@@ -40,7 +40,7 @@
             </div>
 
             <div class="col-md-10 p-4">
-                <div th:if="${content != null}" th:replace="~{${content}}"></div>
+                <th:block th:if="${content != null}"><div th:replace="~{__${content}__}"></div></th:block>
             </div>
 			<div th:if="${content==null}">Welcome to Dashboard</div>
 
